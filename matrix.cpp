@@ -44,7 +44,8 @@ void writeCol() {
 }
 
 // Read horizontally across each row.
-// value is deliberately unused, so void prevents compile warning
+// Casting value to void prevents an unused variable warning.
+// We compile with -O0 to prevent most compiler optimizations from removing the memory reads we want to measure.
 void readRow() {
     for (int row = 0; row < ROWS; row++) {
         for (int col = 0; col < COLS; col++) {
@@ -75,9 +76,13 @@ double averageSeconds(void (*func)()) {
     }
     clock_gettime(CLOCK_MONOTONIC, &finish);
 
+    // Subtract the starting time from the finishing time.
+    // Divide nanoseconds by 1e9 to convert them to seconds.
     double elapsed = (finish.tv_sec - start.tv_sec) + (finish.tv_nsec - start.tv_nsec) / 1e9;
+
+    // Divide the total elapsed time by the number of trials.
     return elapsed/TRIALS;
-}
+    }
 
 int main() {
     struct Experiment {
@@ -94,7 +99,7 @@ int main() {
 
     ofstream results("results.txt");
     for (const Experiment& e : experiments) {
-        results << e.name << ": " << averageSeconds(e.func) << " s\n";
+        results << e.name << ": " << averageSeconds(e.func) << " s" << endl; 
     }
 
     return 0;

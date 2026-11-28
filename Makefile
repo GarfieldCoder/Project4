@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -g -Wall -Wextra -std=c++11
+CXXFLAGS = -g -Wall -Wextra -std=c++11 -O0
 
 matrix: matrix.cpp
 	$(CXX) $(CXXFLAGS) -o matrix matrix.cpp
